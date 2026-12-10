@@ -686,7 +686,7 @@
     </div>
   </section>
 
-  <!-- 08. ATTENDANCE FORM SECTION (Google Forms) -->
+  <!-- 08. ATTENDANCE FORM SECTION -->
   <section id="attendance" class="relative py-16 sm:py-24 px-4 sm:px-8">
     <div class="max-w-3xl mx-auto">
       <!-- Form Header (Strictly NO RSVP word) -->
@@ -707,20 +707,313 @@
         </p>
       </div>
 
-      <!-- 使用 Google 表單原始頁面處理填寫與確認，避免跨網域送出結果無法驗證 -->
-      <div class="editorial-card rounded-3xl p-3 sm:p-6 overflow-hidden">
-        <iframe
-          src="https://docs.google.com/forms/d/e/1FAIpQLSfHlo0nGx31qPPkWf7Ndl7GeFSlMJL6eP_jTSCcnEeLvR3I-A/viewform?embedded=true"
-          title="婚禮出席回覆表單"
-          loading="lazy"
-          class="w-full border-0 rounded-xl bg-white"
-          style="height: 2200px; max-width: 100%;"
-        >載入表單中…</iframe>
-        <p class="mt-4 text-center font-serifTc text-sm text-ink/75 leading-relaxed">
-          若表單無法顯示，請
-          <a href="https://docs.google.com/forms/d/e/1FAIpQLSfHlo0nGx31qPPkWf7Ndl7GeFSlMJL6eP_jTSCcnEeLvR3I-A/viewform" target="_blank" rel="noopener noreferrer" class="text-cobalt underline underline-offset-4">開啟 Google 表單</a>填寫。
-          送出後請確認 Google 表單顯示已記錄回覆。
-        </p>
+      <!-- Editorial Form Container -->
+      <div class="editorial-card rounded-3xl p-6 sm:p-10 relative">
+        <form 
+          id="wedding-attendance-form"
+          action="https://docs.google.com/forms/d/e/1FAIpQLSfHlo0nGx31qPPkWf7Ndl7GeFSlMJL6eP_jTSCcnEeLvR3I-A/formResponse" 
+          method="POST"
+          class="space-y-7"
+        >
+          <!-- Q1. 請問您的大名 (entry.2047345391) -->
+          <div class="space-y-2">
+            <label for="q1-name" class="block font-serifTc font-bold text-base text-ink">
+              <span class="font-monoUi text-burnt mr-1.5">Q1.</span>請問您的大名 <span class="text-burnt">*</span>
+              <span class="block font-sansUi text-xs font-normal text-greyBlue mt-0.5">Your name</span>
+            </label>
+            <input 
+              type="text" 
+              id="q1-name" 
+              name="entry.2047345391" 
+              required 
+              autocomplete="name"
+              class="editorial-input w-full rounded-xl px-4 py-3 text-sm text-ink"
+            />
+          </div>
+
+          <!-- Q2. 與新人的關係 (entry.1339287923) -->
+          <fieldset class="space-y-2.5">
+            <legend class="font-serifTc font-bold text-base text-ink">
+              <span class="font-monoUi text-burnt mr-1.5">Q2.</span>與新人的關係 <span class="text-burnt">*</span>
+              <span class="block font-sansUi text-xs font-normal text-greyBlue mt-0.5">Are you Wang's friend or Pin's friend?</span>
+            </legend>
+            <div class="grid grid-cols-1 gap-2.5 pt-1">
+              <label class="flex items-center gap-3 p-3.5 rounded-xl border border-cobalt/20 bg-mist/80 hover:border-cobalt cursor-pointer transition-colors">
+                <input type="radio" name="entry.1339287923" value="偉丞的親友 Wang's friend" required class="w-4 h-4 accent-[#1849C6]" />
+                <span class="font-serifTc text-sm text-ink">偉丞的親友 <span class="font-sansUi text-xs text-greyBlue ml-1">Wang's friend</span></span>
+              </label>
+              <label class="flex items-center gap-3 p-3.5 rounded-xl border border-cobalt/20 bg-mist/80 hover:border-cobalt cursor-pointer transition-colors">
+                <input type="radio" name="entry.1339287923" value="怡頻的親友 Pin's friend" required class="w-4 h-4 accent-[#1849C6]" />
+                <span class="font-serifTc text-sm text-ink">怡頻的親友 <span class="font-sansUi text-xs text-greyBlue ml-1">Pin's friend</span></span>
+              </label>
+              <label class="flex items-center gap-3 p-3.5 rounded-xl border border-cobalt/20 bg-mist/80 hover:border-cobalt cursor-pointer transition-colors">
+                <input type="radio" name="entry.1339287923" value="雙方共同朋友" required class="w-4 h-4 accent-[#1849C6]" />
+                <span class="font-serifTc text-sm text-ink">雙方共同朋友 <span class="font-sansUi text-xs text-greyBlue ml-1">Mutual friends</span></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- Q3. 是否會出席婚宴 (entry.1336036681) -->
+          <fieldset class="space-y-2.5">
+            <legend class="font-serifTc font-bold text-base text-ink">
+              <span class="font-monoUi text-burnt mr-1.5">Q3.</span>是否會出席婚宴 <span class="text-burnt">*</span>
+              <span class="block font-sansUi text-xs font-normal text-greyBlue mt-0.5">Will you attend our wedding?</span>
+            </legend>
+            <div class="grid grid-cols-1 gap-2.5 pt-1">
+              <label class="flex items-center gap-3 p-3.5 rounded-xl border border-cobalt/20 bg-mist/80 hover:border-cobalt cursor-pointer transition-colors">
+                <input type="radio" name="entry.1336036681" value="當然，一定到! Yes, I am delighted to attend😀" required class="w-4 h-4 accent-[#1849C6]" />
+                <span class="font-serifTc text-sm text-ink">當然，一定到！ <span class="font-sansUi text-xs text-greyBlue ml-1">Absolutely!</span></span>
+              </label>
+              <label class="flex items-center gap-3 p-3.5 rounded-xl border border-cobalt/20 bg-mist/80 hover:border-cobalt cursor-pointer transition-colors">
+                <input type="radio" name="entry.1336036681" value="無法參加，下次見面先罰三杯 Sorry to miss out" required class="w-4 h-4 accent-[#1849C6]" />
+                <span class="font-serifTc text-sm text-ink">無法參加，下次見面先罰三杯 <span class="font-sansUi text-xs text-greyBlue ml-1">Sorry, can't make it!</span></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- Q4. 是否會出席證婚儀式 (entry.636764805) -->
+          <fieldset class="space-y-2.5">
+            <legend class="font-serifTc font-bold text-base text-ink">
+              <span class="font-monoUi text-burnt mr-1.5">Q4.</span>是否會出席證婚儀式 <span class="text-burnt">*</span>
+              <span class="block font-sansUi text-xs font-normal text-greyBlue mt-0.5">Will you attend our wedding ceremony?</span>
+            </legend>
+            <div class="grid grid-cols-1 gap-2.5 pt-1">
+              <label class="flex items-center gap-3 p-3.5 rounded-xl border border-cobalt/20 bg-mist/80 hover:border-cobalt cursor-pointer transition-colors">
+                <input type="radio" name="entry.636764805" value="當然，一定到! Yes, I am delighted to attend😀" required class="w-4 h-4 accent-[#1849C6]" />
+                <span class="font-serifTc text-sm text-ink">當然，一定到！ <span class="font-sansUi text-xs text-greyBlue ml-1">Absolutely!</span></span>
+              </label>
+              <label class="flex items-center gap-3 p-3.5 rounded-xl border border-cobalt/20 bg-mist/80 hover:border-cobalt cursor-pointer transition-colors">
+                <input type="radio" name="entry.636764805" value="無法參加，但晚上一定到!I can't attend the ceremony, but I'll definitely be there for the evening reception." required class="w-4 h-4 accent-[#1849C6]" />
+                <span class="font-serifTc text-sm text-ink">無法參加，但晚上一定到！ <span class="font-sansUi text-xs text-greyBlue ml-1">Can't make it to the ceremony, but I'll be there for the reception!</span></span>
+              </label>
+              <label class="flex items-center gap-3 p-3.5 rounded-xl border border-cobalt/20 bg-mist/80 hover:border-cobalt cursor-pointer transition-colors">
+                <input type="radio" name="entry.636764805" value="無法參加，下次見面再罰三杯 Sorry to miss out" required class="w-4 h-4 accent-[#1849C6]" />
+                <span class="font-serifTc text-sm text-ink">無法參加，下次見面再罰三杯 <span class="font-sansUi text-xs text-greyBlue ml-1">Sorry, can't make it!</span></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- Q5. 您的聯絡電話 (entry.1766251007) -->
+          <div class="space-y-2">
+            <label for="q5-phone" class="block font-serifTc font-bold text-base text-ink">
+              <span class="font-monoUi text-burnt mr-1.5">Q5.</span>您的聯絡電話 <span class="text-burnt">*</span>
+              <span class="block font-sansUi text-xs font-normal text-greyBlue mt-0.5">Your phone number</span>
+            </label>
+            <input 
+              type="tel" 
+              id="q5-phone" 
+              name="entry.1766251007" 
+              required 
+              autocomplete="tel"
+              class="editorial-input w-full rounded-xl px-4 py-3 text-sm text-ink"
+            />
+          </div>
+
+          <!-- Q6. 出席人數 (entry.1188616045 - 提交時同步格式化為 Google 表單選項「X位」) -->
+          <div class="space-y-2">
+            <label for="q6-attendees" class="block font-serifTc font-bold text-base text-ink">
+              <span class="font-monoUi text-burnt mr-1.5">Q6.</span>出席人數 <span class="text-burnt">*</span>
+              <span class="block font-sansUi text-xs font-normal text-greyBlue mt-0.5">Number of attendees</span>
+            </label>
+            <input 
+              type="number" 
+              id="q6-attendees" 
+              min="0" 
+              step="1" 
+              required
+              class="editorial-input w-full rounded-xl px-4 py-3 text-sm text-ink"
+            />
+            <input type="hidden" id="q6-attendees-formatted" name="entry.1188616045" />
+          </div>
+
+          <!-- Q7 & Q8. 汽車與機車停車位 (獨立分開統計) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <!-- Q7. 汽車停車位 (entry.1031487484) -->
+            <div class="space-y-2">
+              <label for="q7-car" class="block font-serifTc font-bold text-base text-ink">
+                <span class="font-monoUi text-burnt mr-1.5">Q7.</span>當天是否會自行開車前往？需要幾個汽車停車位？ <span class="text-burnt">*</span>
+                <span class="block font-sansUi text-xs font-normal text-greyBlue mt-0.5">How many cars will need parking?</span>
+              </label>
+              <p class="font-serifTc text-xs text-ink/70">請填寫需要的汽車停車位數量，若不需要請填 0。</p>
+              <input 
+                type="number" 
+                id="q7-car" 
+                name="entry.1031487484" 
+                min="0" 
+                step="1" 
+                required
+                class="editorial-input w-full rounded-xl px-4 py-3 text-sm text-ink"
+              />
+            </div>
+
+            <!-- Q8. 機車停車位 (entry.1150131146) -->
+            <div class="space-y-2">
+              <label for="q8-moto" class="block font-serifTc font-bold text-base text-ink">
+                <span class="font-monoUi text-burnt mr-1.5">Q8.</span>當天是否會騎機車前往？需要幾個機車停車位？ <span class="text-burnt">*</span>
+                <span class="block font-sansUi text-xs font-normal text-greyBlue mt-0.5">How many motorcycles will need parking?</span>
+              </label>
+              <p class="font-serifTc text-xs text-ink/70">請填寫需要的機車停車位數量，若不需要請填 0。</p>
+              <input 
+                type="number" 
+                id="q8-moto" 
+                name="entry.1150131146" 
+                min="0" 
+                step="1" 
+                required
+                class="editorial-input w-full rounded-xl px-4 py-3 text-sm text-ink"
+              />
+            </div>
+          </div>
+
+          <!-- Q9, Q10, Q11. 兒童座椅、素食需求、住宿需求人數 -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+            <!-- Q9. 兒童座椅 (entry.630238932) -->
+            <div class="space-y-2 flex flex-col justify-between">
+              <div>
+                <label for="q9-chair" class="block font-serifTc font-bold text-base text-ink">
+                  <span class="font-monoUi text-burnt mr-1.5">Q9.</span>需要幾張兒童座椅？ <span class="text-burnt">*</span>
+                  <span class="block font-sansUi text-xs font-normal text-greyBlue mt-0.5">How many kids' chairs are needed?</span>
+                </label>
+              </div>
+              <input 
+                type="number" 
+                id="q9-chair" 
+                name="entry.630238932" 
+                min="0" 
+                step="1" 
+                required
+                class="editorial-input w-full rounded-xl px-4 py-3 text-sm text-ink"
+              />
+            </div>
+
+            <!-- Q10. 素食需求人數 (entry.1535829381) -->
+            <div class="space-y-2 flex flex-col justify-between">
+              <div>
+                <label for="q10-veg" class="block font-serifTc font-bold text-base text-ink">
+                  <span class="font-monoUi text-burnt mr-1.5">Q10.</span>素食需求人數 <span class="text-burnt">*</span>
+                  <span class="block font-sansUi text-xs font-normal text-greyBlue mt-0.5">How many guests need vegetarian meals?</span>
+                </label>
+                <p class="font-serifTc text-xs text-ink/70 mt-1">若無素食需求，請填 0。</p>
+              </div>
+              <input 
+                type="number" 
+                id="q10-veg" 
+                name="entry.1535829381" 
+                min="0" 
+                step="1" 
+                required
+                class="editorial-input w-full rounded-xl px-4 py-3 text-sm text-ink"
+              />
+            </div>
+
+            <!-- Q11. 住宿需求人數 (entry.1075495047) -->
+            <div class="space-y-2 flex flex-col justify-between">
+              <div>
+                <label for="q11-accom-count" class="block font-serifTc font-bold text-base text-ink">
+                  <span class="font-monoUi text-burnt mr-1.5">Q11.</span>住宿需求人數 <span class="text-burnt">*</span>
+                  <span class="block font-sansUi text-xs font-normal text-greyBlue mt-0.5">How many guests need accommodation?</span>
+                </label>
+                <p class="font-serifTc text-xs text-ink/70 mt-1">若無住宿需求，請填 0。</p>
+              </div>
+              <input 
+                type="number" 
+                id="q11-accom-count" 
+                name="entry.1075495047" 
+                min="0" 
+                step="1" 
+                required
+                class="editorial-input w-full rounded-xl px-4 py-3 text-sm text-ink"
+              />
+            </div>
+          </div>
+
+          <!-- Q12. 住宿需求名單 (entry.1989147603) -->
+          <div class="space-y-2">
+            <label for="q12-accom-list" class="block font-serifTc font-bold text-base text-ink">
+              <span class="font-monoUi text-burnt mr-1.5">Q12.</span>住宿需求名單
+              <span class="block font-sansUi text-xs font-normal text-greyBlue mt-0.5">Accommodation Guest List</span>
+            </label>
+            <p class="font-serifTc text-xs text-ink/70">請填寫需要住宿的賓客姓名，以利後續安排。</p>
+            <textarea 
+              id="q12-accom-list" 
+              name="entry.1989147603" 
+              rows="2"
+              class="editorial-input w-full rounded-xl px-4 py-3 text-sm text-ink resize-y"
+            ></textarea>
+          </div>
+
+          <!-- Q13. 電子喜帖寄送 Email (entry.1521896031) -->
+          <div class="space-y-2">
+            <label for="q13-email" class="block font-serifTc font-bold text-base text-ink">
+              <span class="font-monoUi text-burnt mr-1.5">Q13.</span>電子喜帖寄送 Email
+              <span class="block font-sansUi text-xs font-normal text-greyBlue mt-0.5">Email for sending digital wedding invitation</span>
+            </label>
+            <input 
+              type="email" 
+              id="q13-email" 
+              name="entry.1521896031" 
+              autocomplete="email"
+              class="editorial-input w-full rounded-xl px-4 py-3 text-sm text-ink"
+            />
+          </div>
+
+          <!-- Q14. 有什麼話想跟我們說嗎？ (entry.1716942766) -->
+          <div class="space-y-2">
+            <label for="q14-message" class="block font-serifTc font-bold text-base text-ink">
+              <span class="font-monoUi text-burnt mr-1.5">Q14.</span>有什麼話想跟我們說嗎？
+              <span class="block font-sansUi text-xs font-normal text-greyBlue mt-0.5">Message to us</span>
+            </label>
+            <p class="font-serifTc text-xs text-ink/70">可填寫祝福、備註或其他想告訴新人的話。</p>
+            <textarea 
+              id="q14-message" 
+              name="entry.1716942766" 
+              rows="3"
+              class="editorial-input w-full rounded-xl px-4 py-3 text-sm text-ink resize-y"
+            ></textarea>
+          </div>
+
+          <!-- Pre-Submission Confirmation Box (Hidden until review step) -->
+          <div id="confirm-review-box" class="hidden rounded-2xl p-5 bg-ivory border-2 border-cobalt/30 space-y-3">
+            <div class="flex items-center justify-between border-b border-cobalt/15 pb-2">
+              <p class="font-serifTc font-bold text-cobalt text-sm">請確認您的填寫內容：</p>
+              <span class="font-monoUi text-[10px] text-burnt uppercase">REVIEW &amp; CONFIRM</span>
+            </div>
+            <div id="confirm-summary-content" class="font-serifTc text-xs sm:text-sm text-ink/85 space-y-1.5 leading-relaxed"></div>
+            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+              <button 
+                type="button" 
+                id="confirm-edit-btn"
+                class="flex-1 py-2.5 px-4 rounded-full border border-cobalt text-cobalt hover:bg-cobalt/5 font-serifTc text-sm font-semibold transition-colors cursor-pointer"
+              >
+                返回修改
+              </button>
+              <button 
+                type="button" 
+                id="confirm-final-submit-btn"
+                class="flex-1 py-2.5 px-4 rounded-full bg-burnt hover:bg-cobalt text-mist font-serifTc text-sm font-bold transition-colors shadow-sm cursor-pointer"
+              >
+                確認無誤，正式送出
+              </button>
+            </div>
+          </div>
+
+          <!-- Validation / Status Feedback Banner -->
+          <div id="form-feedback" class="hidden rounded-2xl p-5 text-sm font-serifTc leading-relaxed"></div>
+
+          <p class="font-serifTc text-xs text-ink/70 leading-relaxed">確認送出後將前往 Google 表單的回覆結果頁面，請確認顯示已記錄回覆。</p>
+
+          <!-- Submit Button (Chinese Text) -->
+          <div class="pt-2">
+            <button 
+              type="submit" 
+              id="submit-btn"
+              class="w-full py-4 px-6 rounded-full bg-cobalt hover:bg-burnt text-mist font-serifTc font-bold text-base tracking-widest transition-colors duration-300 shadow-md flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>送出回覆</span>
+              <span class="font-monoUi text-xs opacity-80">→</span>
+            </button>
+          </div>
+        </form>
       </div>
     </div>
   </section>
@@ -800,7 +1093,160 @@
         });
       }
 
+      /* -----------------------------------------------------------
+       * 3. GOOGLE FORMS SUBMISSION & FEEDBACK
+       * ----------------------------------------------------------- */
+      const form = document.getElementById('wedding-attendance-form');
+      const feedbackEl = document.getElementById('form-feedback');
+      const submitBtn = document.getElementById('submit-btn');
+      const confirmBox = document.getElementById('confirm-review-box');
+      const confirmSummary = document.getElementById('confirm-summary-content');
+      const confirmEditBtn = document.getElementById('confirm-edit-btn');
+      const confirmFinalBtn = document.getElementById('confirm-final-submit-btn');
+      let isConfirmed = false;
+
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          // Enforce non-negative integer check on all number inputs
+          const numberInputs = form.querySelectorAll('input[type="number"]');
+          for (const numInput of numberInputs) {
+            const val = Number(numInput.value);
+            if (numInput.value === '' || isNaN(val) || val < 0 || !Number.isInteger(val)) {
+              e.preventDefault();
+              showFeedback('數字欄位僅接受 0 或正整數，請確認後再送出。', false);
+              numInput.focus();
+              return;
+            }
+          }
+
+          // Check Q11 accommodation count vs Q12 list correspondence
+          const accomCount = Number(document.getElementById('q11-accom-count')?.value || 0);
+          const accomList = (document.getElementById('q12-accom-list')?.value || '').trim();
+          if (accomCount > 0 && accomList === '') {
+            e.preventDefault();
+            showFeedback('您填寫了住宿需求人數（Q11），請於 Q12 填寫需要住宿的賓客姓名喔！', false);
+            document.getElementById('q12-accom-list')?.focus();
+            return;
+          }
+
+          // Basic HTML5 validity check
+          if (!form.checkValidity()) {
+            e.preventDefault();
+            showFeedback('請確認所有必填欄位（標示 * 號）皆已完整填寫。', false);
+            return;
+          }
+
+          // Step 1: Show confirmation summary before final dispatch
+          if (!isConfirmed) {
+            e.preventDefault();
+            if (feedbackEl) feedbackEl.classList.add('hidden');
+            const nameVal = document.getElementById('q1-name')?.value || '';
+            const relVal = form.querySelector('input[name="entry.1339287923"]:checked')?.value || '';
+            const dinnerVal = form.querySelector('input[name="entry.1336036681"]:checked')?.value || '';
+            const ceremonyVal = form.querySelector('input[name="entry.636764805"]:checked')?.value || '';
+            const phoneVal = document.getElementById('q5-phone')?.value || '';
+            const countVal = document.getElementById('q6-attendees')?.value || '0';
+            const carVal = document.getElementById('q7-car')?.value || '0';
+            const motoVal = document.getElementById('q8-moto')?.value || '0';
+            const chairVal = document.getElementById('q9-chair')?.value || '0';
+            const vegVal = document.getElementById('q10-veg')?.value || '0';
+
+            if (confirmSummary && confirmBox) {
+              confirmSummary.innerHTML = `
+                <p><strong>姓名：</strong>${escapeHtml(nameVal)}（${escapeHtml(relVal)}）</p>
+                <p><strong>婚宴出席：</strong>${escapeHtml(dinnerVal)}</p>
+                <p><strong>證婚儀式：</strong>${escapeHtml(ceremonyVal)}</p>
+                <p><strong>聯絡電話：</strong>${escapeHtml(phoneVal)} ｜ <strong>出席人數：</strong>${escapeHtml(countVal)} 位</p>
+                <p><strong>車位與需求：</strong>汽車 ${escapeHtml(carVal)} 位、機車 ${escapeHtml(motoVal)} 位、兒童座椅 ${escapeHtml(chairVal)} 張、素食 ${escapeHtml(vegVal)} 位、住宿 ${accomCount} 位</p>
+              `;
+              confirmBox.classList.remove('hidden');
+              if (submitBtn) submitBtn.classList.add('hidden');
+              confirmBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+            return;
+          }
+
+          // 維持原本表單外觀；實際資料在 formdata 事件中轉換成 Google 表單格式。
+        });
+
+        form.addEventListener('formdata', (event) => {
+          const data = event.formData;
+          const attendees = Number(document.getElementById('q6-attendees').value);
+          const attendeeName = 'entry.1188616045';
+          if (attendees === 0) {
+            data.set(attendeeName, '無法出席@@');
+          } else if (attendees <= 6) {
+            data.set(attendeeName, `${attendees}位`);
+          } else {
+            data.set(attendeeName, '__other_option__');
+            data.set(`${attendeeName}.other_option_response`, `${attendees}位`);
+          }
+
+          // 各數字欄位在 Google 表單中是單選題，超出預設選項時使用「其他」。
+          const numericChoices = [
+            ['q7-car', 'entry.1031487484', 3],
+            ['q8-moto', 'entry.1150131146', 3],
+            ['q9-chair', 'entry.630238932', 3],
+            ['q10-veg', 'entry.1535829381', 3],
+            ['q11-accom-count', 'entry.1075495047', 4]
+          ];
+          numericChoices.forEach(([id, name, max]) => {
+            const value = Number(document.getElementById(id).value);
+            if (value <= max) {
+              data.set(name, String(value));
+            } else {
+              data.set(name, '__other_option__');
+              data.set(`${name}.other_option_response`, String(value));
+            }
+          });
+
+          // Google 原表單將這兩題設為必填；保留網站上的選填體驗。
+          if (!(data.get('entry.1989147603') || '').trim()) data.set('entry.1989147603', '0');
+          if (!(data.get('entry.1716942766') || '').trim()) data.set('entry.1716942766', '無');
+        });
+
+        if (confirmEditBtn) {
+          confirmEditBtn.addEventListener('click', () => {
+            isConfirmed = false;
+            if (confirmBox) confirmBox.classList.add('hidden');
+            if (submitBtn) submitBtn.classList.remove('hidden');
+          });
+        }
+
+        if (confirmFinalBtn) {
+          confirmFinalBtn.addEventListener('click', () => {
+            isConfirmed = true;
+            form.requestSubmit();
+          });
+        }
+
+        window.addEventListener('pageshow', () => {
+          isConfirmed = false;
+          if (confirmBox) confirmBox.classList.add('hidden');
+          if (submitBtn) submitBtn.classList.remove('hidden');
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function showFeedback(message, isSuccess) {
+        if (!feedbackEl) return;
+        feedbackEl.classList.remove('hidden', 'bg-cobalt/10', 'text-cobalt', 'border-cobalt/30', 'bg-burnt/10', 'text-burnt', 'border-burnt/30');
+        feedbackEl.classList.add('border');
+        if (isSuccess) {
+          feedbackEl.classList.add('bg-cobalt/10', 'text-cobalt', 'border-cobalt/30');
+        } else {
+          feedbackEl.classList.add('bg-burnt/10', 'text-burnt', 'border-burnt/30');
+        }
+        feedbackEl.textContent = message;
+      }
     });
   </script>
-<script>window.__CF$cv$params={r:'a67c734d3b191bd5',t:'MTc5NjkwNzgxMw==',u:'01a2600d4f6b7273a6b076bfa44ad74d',ut:'Crp1S83OXjrXJ2VTd_p8q5fbBi9faTIHypn1MgDK9wiKXgcob_R6lfM_cPjxJeGKbPnJKCUQtXit_tlDFbKMUBPSJkZoU-uFNVlZRJ6ZrIZUdGoEM_n87Jbt79dcxy4D7f-6Xd0024oSwMVMjPKUtRCfS10Aox08iuFt1hWcHzoL_EK6eyxRXatSzGmgdGRmRg',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a67c734d3b191bd5',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script></body>
+<script>window.__CF$cv$params={r:'a67c845019fe5cdb',t:'MTc5NjkwODUxMA==',u:'01a26017f137740b970f1553022700be',ut:'ChHPrt9zaWV21hsuarzsFngiedeRzVL-8tjou39QiGlLwKonQ4DSP-PaXOzltAQqWO3Q_16COwq4NjSktRPrxMTZG2pUaelNp7OeQNMpaithsy0Idc2AhWHKRCwk_MzMnpHFZXwDJ_VU3Cn1jprnpEYd6gTRu6eKFuyWL9hxQxuDUmIdIJ0q91B0gYU1kyFa2Q',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a67c845019fe5cdb',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script></body>
 </html>
